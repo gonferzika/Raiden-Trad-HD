@@ -24,26 +24,33 @@ static unsigned rd_joint7(int u,int v,int noise){
 static unsigned rd_pipe7(int kind,int x,int y){
   unsigned h=(x*71921u+y*319993u)*2654435761u;
   int grain=(int)((h^(h>>14))&7)-4;
-  if(kind==0||kind==3||kind==5||kind==8||kind==68){
+  if(kind==0||kind==3||kind==5||kind==8){
     bool vertical=kind==0||kind==5;
     int u=vertical?x:y,v=vertical?y:x;
-    if(kind==5||kind==8||kind==68)return rd_joint7(u,v,grain);
+    if(kind==5||kind==8)return rd_joint7(u,v,grain);
     if(u<2||u>=62)return 0xff060f1a;
     if(u==4||u==52)return 0xff182334;
     if(u==5||u==53)return 0xff7996ae;
     return rd_steel7(u,0,grain);
   }
   if(kind==13){
-    if(y<10||y>28)return 0;
-    return rd_steel7((y-10)*3,0,grain-(x%12<3?54:5));
+    int t=y%32;
+    if(t<4||t>=28)return 0;
+    return rd_steel7((t-4)*63/23,0,grain-(x%12<3?54:5));
   }
-  if(kind==69||kind==70){
-    int t=kind==69?y:63-y;
-    if(t<10)return rd_steel7(x,0,grain);
-    if(t<24)return rd_steel7(x,1,grain-12);
-    if(x<8||x>55)return 0xff060d19;
-    int rib=(t+4)%10;
-    return rd_steel7(x,0,grain+(rib<2?22:rib<6?-40:-70));
+  if(kind==20||kind==21||kind==68||kind==69||kind==70){
+    // T branches point right, left, up or down. 68 connects all four sides.
+    int dx=x-32,dy=y-32,rr=dx*dx+dy*dy;
+    if(rr<30)return 0xff91ffff;
+    if(rr<60)return 0xff1a92aa;
+    if(rr<110)return 0xff091220;
+    if(rr<630)return rd_steel7(y,0,grain+(rr>475?25:-22));
+    int left=kind==20?64:x,right=kind==21?64:63-x;
+    int top=kind==70?64:y,bottom=kind==69?64:63-y;
+    int h=SDL_min(left,right),v=SDL_min(top,bottom);
+    int depth=SDL_min(h,v),u=h<v?y:x;
+    if(h==v||depth==6||depth==11)return 0xff081421;
+    return rd_steel7(u,depth>6&&depth<11,grain-(depth>11?38:0));
   }
   if(kind==6){
     int u=x%32;
@@ -52,23 +59,13 @@ static unsigned rd_pipe7(int kind,int x,int y){
     return rd_steel7((u-8)*4,0,grain+(((u+y)%14<4)?-60:5));
   }
   if(kind>=14&&kind<=17){
-    int u=(kind&1)?x:63-x,v=(kind&2)?y:63-y;
+    // Original map: 14/15 open downward, 16/17 upward. Odd IDs open left.
+    int u=(kind&1)?x:63-x,v=kind>=16?y:63-y;
     float r=sqrtf(u*u+v*v);
     if(r>=64)return 0;
     if(r>=62||r<2)return 0xff030b15;
     float arc=atan2f(v,u)*40;
     return rd_joint7((int)r,(int)arc,grain);
-  }
-  if(kind==20||kind==21){
-    if(kind==21)x=63-x;
-    int dx=x-32,dy=y-32,rr=dx*dx+dy*dy;
-    if(rr<110){
-      if(rr<30)return 0xff91ffff;
-      if(rr<60)return 0xff1a92aa;
-      return 0xff091220;
-    }
-    if(rr<630)return rd_steel7(y,0,grain+(rr>475?25:-22));
-    return rd_joint7(x,y,grain);
   }
   int u=x+(kind%2==0&&kind<=12?64:kind>12&&(kind&1)?64:0);
   int v=y;
@@ -120,6 +117,8 @@ static void rd_install_rails7(SDL_Surface *s){
     {13,288,3072},{69,272,1856},{70,288,1936}
   };
   uint32_t tile[64][64];
+  uint32_t branch[64][64];
+  for(int j=0;j<64;j++)for(int i=0;i<64;i++)branch[j][i]=rd_pipe7(21,i,j);
   for(unsigned k=0;k<sizeof refs/sizeof refs[0];k++){
     for(int j=0;j<64;j++)for(int i=0;i<64;i++)tile[j][i]=rd_pipe7(refs[k][0],i,j);
     const char *base=(const char*)map->pixels+map->pitch*refs[k][2]+4*refs[k][1];
@@ -128,7 +127,9 @@ static void rd_install_rails7(SDL_Surface *s){
       int j=0;
       while(j<16&&!memcmp(base+j*map->pitch,pos+j*map->pitch,64))j++;
       if(j!=16)continue;
-      for(j=0;j<64;j++)memcpy((char*)s->pixels+(y*4+j)*s->pitch+x*16,tile[j],256);
+      // The right riser reuses a straight tile where a horizontal run ends.
+      bool tee=refs[k][0]==0&&x==320&&y==1856;
+      for(j=0;j<64;j++)memcpy((char*)s->pixels+(y*4+j)*s->pitch+x*16,tee?branch[j]:tile[j],256);
     }
   }
   SDL_DestroySurface(map);

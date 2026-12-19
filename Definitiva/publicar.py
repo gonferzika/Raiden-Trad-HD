@@ -33,7 +33,7 @@ for p in sorted((D/'pack').iterdir()):
   raise ValueError(p)
  files['Jogo/pack/'+p.name+('.delta' if p.suffix=='.state' else '')]=p
 if len(files)!=248:raise ValueError(len(files))
-dest=D/'Raiden-Trad-HD-v1.0.1-Windows-x64.zip'
+dest=D/'Raiden-Trad-HD-v1.0.2-Windows-x64.zip'
 manifest=[]
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
  for name,path in sorted(files.items()):

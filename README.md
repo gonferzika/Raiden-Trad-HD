@@ -6,13 +6,15 @@
 
 **Raiden Trad HD** brings the SNES vertical shooter to PC in a fan-made recompilation and remaster. Fly solo or team up with a friend on the same PC to take on all eight stages. Choose the original pixel art in Classic HD or switch to Remaster for redrawn ships, scenery and explosions.
 
-### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.1/Raiden-Trad-HD-v1.0.1-Windows-x64.zip)
+### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.2/Raiden-Trad-HD-v1.0.2-Windows-x64.zip)
 
 Download the Windows ZIP using the link above, extract the entire folder, and run **Iniciar.exe**. On first launch, select your own **Raiden Trad (USA)** SNES ROM in `.sfc`, `.smc`, or `.zip` format. **The ROM is not included.** The launcher accepts a 1 MiB image with or without a 512-byte copier header. The launcher verifies the file, saves a local copy in `Jogo/raiden.sfc`, and prepares all eight stages. On subsequent launches, the game starts automatically.
 
 The ZIP includes graphics, libraries, translations, and a [controls guide in Portuguese](Definitiva/Guia.txt). You need Windows 10 or 11 x64, .NET Framework 4.8, and an OpenGL graphics driver. No development tools are required to play.
 
-**New in v1.0.1** — The side panels now show the original SNES power-up icons for the red cannon, blue laser, straight missiles (M) and homing missiles (H). The level bars remain beside each icon.
+**Fixed in v1.0.2** — Stage 7 in Remaster now connects all 80 pipe elbows in the correct direction. The update also fixes T-junctions and four-way crossings and restores the second pipe in paired runs. We checked 736 pipe sections against the original map.
+
+**Added in v1.0.1** — The side panels show the original SNES power-up icons for the red cannon, blue laser, straight missiles (M) and homing missiles (H). The level bars remain beside each icon.
 
 ### What changed from the SNES version?
 
@@ -80,13 +82,15 @@ This unofficial fan project uses [SNESRecomp](https://github.com/RetroPortingToo
 
 **Raiden Trad HD** traz para o PC o clássico jogo de tiro vertical do Super Nintendo, recompilado e remasterizado por fãs. Pilote sua nave sozinho ou em dupla no mesmo computador e enfrente as oito fases. Escolha o Clássico em HD para reviver os gráficos originais ou o Remaster para jogar com naves, cenários e explosões redesenhados.
 
-### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.1/Raiden-Trad-HD-v1.0.1-Windows-x64.zip)
+### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.2/Raiden-Trad-HD-v1.0.2-Windows-x64.zip)
 
 Baixe o ZIP para Windows pelo link acima, extraia a pasta inteira e abra **Iniciar.exe**. Na primeira execução, selecione sua ROM de **Raiden Trad (USA)** para SNES em formato .sfc, .smc ou .zip. **A ROM não acompanha o download.** O launcher aceita uma imagem de 1 MiB com ou sem cabeçalho de 512 bytes. O launcher verifica a versão, guarda uma cópia em `Jogo/raiden.sfc` e prepara as oito fases localmente. Nas próximas execuções, o jogo abre direto.
 
 O pacote inclui gráficos, bibliotecas, traduções e [guia de controles](Definitiva/Guia.txt). Requer Windows 10 ou 11 x64 com .NET Framework 4.8 e driver com OpenGL. Não é preciso instalar ferramentas de desenvolvimento.
 
-**Novidade da versão 1.0.1** — Os painéis laterais agora mostram os ícones originais dos power-ups do SNES para o canhão vermelho, o laser azul, os mísseis retos (M) e os teleguiados (H). As barras de nível continuam ao lado dos ícones.
+**Correções da versão 1.0.2** — No Remaster, as 80 curvas dos canos da fase 7 agora apontam para o lado certo. Também corrigimos as conexões em T e os cruzamentos e restauramos o segundo tubo nos trechos duplos. Conferimos 736 peças com o mapa original.
+
+**Novidade da versão 1.0.1** — Os painéis laterais mostram os ícones originais dos power-ups do SNES para o canhão vermelho, o laser azul, os mísseis retos (M) e os teleguiados (H). As barras de nível continuam ao lado dos ícones.
 
 ### O que mudou em relação ao SNES?
 
