@@ -6,11 +6,13 @@
 
 **Raiden Trad HD** brings the SNES vertical shooter to PC in a fan-made recompilation and remaster. Fly solo or team up with a friend on the same PC to take on all eight stages. Choose the original pixel art in Classic HD or switch to Remaster for redrawn ships, scenery and explosions.
 
-### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
+### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.1/Raiden-Trad-HD-v1.0.1-Windows-x64.zip)
 
 Download the Windows ZIP using the link above, extract the entire folder, and run **Iniciar.exe**. On first launch, select your own **Raiden Trad (USA)** SNES ROM in `.sfc`, `.smc`, or `.zip` format. **The ROM is not included.** The launcher accepts a 1 MiB image with or without a 512-byte copier header. The launcher verifies the file, saves a local copy in `Jogo/raiden.sfc`, and prepares all eight stages. On subsequent launches, the game starts automatically.
 
 The ZIP includes graphics, libraries, translations, and a [controls guide in Portuguese](Definitiva/Guia.txt). You need Windows 10 or 11 x64, .NET Framework 4.8, and an OpenGL graphics driver. No development tools are required to play.
+
+**New in v1.0.1** — The side panels now show the original SNES power-up icons for the red cannon, blue laser, straight missiles (M) and homing missiles (H). The level bars remain beside each icon.
 
 ### What changed from the SNES version?
 
@@ -29,7 +31,7 @@ The game still uses the original eight stages, weapons, bosses and two-player ga
 
 #### Live stats in Remaster + 16:9
 
-![Stage 7 with the bomb shockwave, live damage and weapon levels](docs/stage-7.png)
+![Bomb shockwave hitting the stage 2 boss with original power-up icons in the right panel](docs/stage-2-boss.png)
 
 - **Left panel in solo play** shows score, lives, bombs, medals and stage. **Right panel** shows kills, damage per second (DPS), and icons and level bars for the main weapon and missiles. Gray means unequipped.
 - **Kills** count destroyed targets in the current stage. Destructible boss parts may count separately. **DPS** totals health removed from targets over the last 60 game frames. Loading a save or changing stages resets these counters.
@@ -78,11 +80,13 @@ This unofficial fan project uses [SNESRecomp](https://github.com/RetroPortingToo
 
 **Raiden Trad HD** traz para o PC o clássico jogo de tiro vertical do Super Nintendo, recompilado e remasterizado por fãs. Pilote sua nave sozinho ou em dupla no mesmo computador e enfrente as oito fases. Escolha o Clássico em HD para reviver os gráficos originais ou o Remaster para jogar com naves, cenários e explosões redesenhados.
 
-### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
+### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.1/Raiden-Trad-HD-v1.0.1-Windows-x64.zip)
 
 Baixe o ZIP para Windows pelo link acima, extraia a pasta inteira e abra **Iniciar.exe**. Na primeira execução, selecione sua ROM de **Raiden Trad (USA)** para SNES em formato .sfc, .smc ou .zip. **A ROM não acompanha o download.** O launcher aceita uma imagem de 1 MiB com ou sem cabeçalho de 512 bytes. O launcher verifica a versão, guarda uma cópia em `Jogo/raiden.sfc` e prepara as oito fases localmente. Nas próximas execuções, o jogo abre direto.
 
 O pacote inclui gráficos, bibliotecas, traduções e [guia de controles](Definitiva/Guia.txt). Requer Windows 10 ou 11 x64 com .NET Framework 4.8 e driver com OpenGL. Não é preciso instalar ferramentas de desenvolvimento.
+
+**Novidade da versão 1.0.1** — Os painéis laterais agora mostram os ícones originais dos power-ups do SNES para o canhão vermelho, o laser azul, os mísseis retos (M) e os teleguiados (H). As barras de nível continuam ao lado dos ícones.
 
 ### O que mudou em relação ao SNES?
 
@@ -101,7 +105,7 @@ O jogo mantém as oito fases, as armas, os chefes e o modo para dois jogadores d
 
 #### Estatísticas ao vivo no Remaster em 16:9
 
-![Fase 7 com a onda de choque da bomba, dano por segundo e níveis das armas](docs/stage-7.png)
+![Onda de choque atingindo o chefe da fase 2 com os ícones originais dos power-ups no painel direito](docs/stage-2-boss.png)
 
 - **Em modo solo**, o painel esquerdo mostra pontos, vidas, bombas, medalhas e fase. O direito mostra abates, dano por segundo (DPS), ícones e barras de nível da arma principal e dos mísseis. O cinza indica que o equipamento está ausente.
 - **Abates** contam os alvos destruídos na fase atual. Partes destrutíveis de chefes podem contar separadamente. **DPS** soma a vida retirada dos alvos nos últimos 60 quadros de jogo. Carregar uma partida ou trocar de fase zera os dois contadores.

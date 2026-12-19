@@ -6,6 +6,31 @@ static void rd_meter_value(RdPanel d,int x,int y,const char *label,unsigned valu
   rd_label(d,x,y,3,label,RD_SKY);
   rd_label(d,x,y+40,value>99999?3:value>999?4:5,digits,color);
 }
+// Decode the four collectible OBJ records once, even without an HD override.
+// Their keys identify the original 16x16 pickups in pack/tiles.bin.
+static uint32_t rd_pickups[4][16][16];
+static void rd_load_pickup(const RdRecord *r){
+  static const char keys[][17]={
+    "ae4aecea0ab1575c","accbaa73b3a99812", // red spread, blue laser
+    "e6dd07402a95d3d1","13d095a66d5dfe43"  // M, H
+  };
+  for(int k=0;k<4;k++){
+    if(memcmp(r->key,keys[k],16))continue;
+    for(int y=0;y<16;y++)for(int x=0;x<16;x++){
+      const uint8_t *row=r->raw+32*((y/8)*2+x/8)+2*(y%8);
+      int index=0;
+      for(int b=0;b<4;b++)
+        index|=((row[(b/2)*16+b%2]>>(7-x%8))&1)<<b;
+      unsigned value=r->palette[index],rgb=0;
+      for(int j=0;j<3;j++){
+        unsigned channel=(value>>(5*j))&31;
+        rgb=(rgb<<8)|((channel<<3)|(channel>>2));
+      }
+      rd_pickups[k][y][x]=index?0xff000000|rgb:0;
+    }
+    break;
+  }
+}
 static void rd_gear(RdPanel d,int cx,int y,int seat,bool missile){
   int weapon=g_ram[0x1019+27*seat],rocket=g_ram[0xaf+seat];
   int n=missile?(rocket&15):1+g_ram[0x101a+27*seat],max=missile?4:8;
@@ -15,24 +40,16 @@ static void rd_gear(RdPanel d,int cx,int y,int seat,bool missile){
   int x=cx-82;
   rd_rect(d,cx-116,y-5,232,72,0x091c30);
   rd_rect(d,cx-116,y-5,3,72,c);
-  // Draw a miniature of the active shot pattern or missile.
-  for(int j=0;j<48;j++)for(int i=-24;i<=24;i++){
-    int u=abs(i),v=j-4;
-    unsigned pixel=0;
-    if(!missile){
-      if(weapon){
-        if(u<10&&v>=0&&v<42)pixel=u<3?0xf6ffff:u<6?c:0x1355a1;
-      }else if(v>=0&&v<=40){
-        int r=SDL_min(u,abs(u-(40-v)/2));
-        if(r<=3)pixel=r<2?0xffedd6:c;
-      }
-    }else if(v>=0){
-      if(v<32&&u<=SDL_min(7,1+v/2))pixel=v<10?c:u<3?0xffffff:0x95acc7;
-      if(v>=20&&v<=34&&u>=7&&u<7+(v-19)*2/3)pixel=c;
-      if(v>32&&u<(45-v)/2)pixel=n?0xffad42:0x465969;
-      if((rocket&128)&&v<19&&(u==12||u==13||((v==2||v==17)&&u>8&&u<13)))pixel=c;
+  int item=missile?2+(n&&(rocket&128)):(weapon!=0);
+  for(int j=0;j<16;j++)for(int i=0;i<16;i++){
+    unsigned pixel=rd_pickups[item][j][i];
+    if(!pixel)continue;
+    unsigned color=pixel&0xffffff;
+    if(!n){
+      unsigned gray=((color>>16)+((color>>8)&255)+(color&255))/6;
+      color=gray*0x010101;
     }
-    if(pixel)rd_rect(d,x+i,y+6+j,1,1,pixel);
+    rd_rect(d,x-24+3*i,y+7+3*j,3,3,color);
   }
   rd_phrase(d,cx+27,y+13,151,24,name,n?RD_ICE:0x8096ac);
   for(int i=0;i<max;i++)

@@ -409,6 +409,7 @@ static void rd_init(void){
   }
   RdRecord r;
   while(fread(&r,sizeof r,1,idx)==1){
+    if(r.kind==16)rd_load_pickup(&r);
     int group=r.kind==32?32:r.kind==8||r.kind==16?8:r.kind==2||r.kind==4?2:0;
     for(int i=0;i<rd_count;i++)
       if(group==rd_art[i].group&&!memcmp(rd_art[i].key,r.key,16))rd_bind(rd_art+i,&r);

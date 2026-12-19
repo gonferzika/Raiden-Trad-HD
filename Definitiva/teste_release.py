@@ -4,7 +4,7 @@ D=Path(__file__).resolve().parent
 rom=(D.parent/'rom/raiden.sfc').read_bytes()
 with tempfile.TemporaryDirectory(dir=D) as folder:
  t=Path(folder)
- with zipfile.ZipFile(D/'Raiden-Trad-HD-v1.0.0-Windows-x64.zip') as z:
+ with zipfile.ZipFile(D/'Raiden-Trad-HD-v1.0.1-Windows-x64.zip') as z:
   assert len(z.namelist())==249
   assert not any(n.lower().endswith(('.sfc','.smc','.rom','.state','.sav','.zip','rom.cfg')) for n in z.namelist())
   z.extractall(t)
