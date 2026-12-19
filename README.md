@@ -6,11 +6,51 @@
 
 Raiden Trad HD is a fan-made recompilation and remaster of Raiden Trad (SNES, USA) for Windows x64. It features Classic HD and Remaster modes, controller support, menus in ten languages, stage selection, side panels with live stats, and graphics analysis tools.
 
-### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/latest)
+### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
 
-Download the Windows ZIP under **Assets**, extract the entire folder, and run **Iniciar.exe**. On first launch, select your own **Raiden Trad (USA)** SNES ROM in `.sfc`, `.smc`, or `.zip` format. **The ROM is not included.** The launcher verifies the file, saves a local copy in `Jogo/raiden.sfc`, and prepares all eight stages. On subsequent launches, the game starts automatically.
+Download the Windows ZIP using the link above, extract the entire folder, and run **Iniciar.exe**. On first launch, select your own **Raiden Trad (USA)** SNES ROM in `.sfc`, `.smc`, or `.zip` format. **The ROM is not included.** The launcher accepts a 1 MiB image with or without a 512-byte copier header. The launcher verifies the file, saves a local copy in `Jogo/raiden.sfc`, and prepares all eight stages. On subsequent launches, the game starts automatically.
 
 The ZIP includes graphics, libraries, translations, and a [controls guide in Portuguese](Definitiva/Guia.txt). You need Windows 10 or 11 x64, .NET Framework 4.8, and an OpenGL graphics driver. No development tools are required to play.
+
+### What changed from the SNES version?
+
+The game still uses the original eight stages, weapons, bosses and two-player gameplay. The PC version adds two visual modes, optional audio processing and the features below. You can mix visual and audio modes freely.
+
+| Feature | What you get on PC |
+| --- | --- |
+| Remaster | Redrawn player ships, enemies, ground turrets, bosses and scenery across all eight stages. New shots, missiles, explosions and expanding bomb shockwave. |
+| Classic HD | Enlarged SNES pixels, including the intro and score display. Choose original audio alongside this mode for the closest match to the cartridge. |
+| Stage 6 | Remaster speeds up the quiet stretches at the start and before the boss. Classic HD keeps the original pace. |
+| Menus and text | Redesigned menus, score display, stage results and ending text with retro gradient lettering. The original SNES options remain accessible. |
+| Display | Choose 8:7 or 16:9. Both preserve the entire 8:7 playfield. Widescreen adds side panels without stretching the game or revealing extra enemies. Classic HD uses decorative sides. |
+| Resolution | Fullscreen at desktop resolution or a window at 720p, 900p, 1080p, 1440p or 2160p. Internal composition is 1024 × 896 or 1600 × 900 with panels. |
+| Audio | Switch between the original SNES mix and a processed version with EQ, sharper attacks, wider stereo and peak limiting. The music and sound effects come from the original game. |
+| Languages | Portuguese (default), English, Simplified Chinese, Hindi, Spanish, Arabic, French, Bengali, Indonesian and Urdu. The setting covers menus, messages and the ending. Logos and proper names retain their original design. |
+
+#### Live stats in Remaster + 16:9
+
+![Stage 7 with the bomb shockwave, live damage and weapon levels](docs/stage-7.png)
+
+- **Left panel in solo play** shows score, lives, bombs, medals and stage. **Right panel** shows kills, damage per second (DPS), and icons and level bars for the main weapon and missiles. Gray means unequipped.
+- **Kills** count destroyed targets in the current stage. Destructible boss parts may count separately. **DPS** totals health removed from targets over the last 60 game frames. Loading a save or changing stages resets these counters.
+- **Local two-player mode** shows each player's equipment and resources on their side. Kills and DPS are shared team totals.
+
+#### Controls, cheats and saves
+
+| Action | How to use it |
+| --- | --- |
+| Move, shoot, bomb | Arrow keys, **Z**, **A** on the keyboard. |
+| Open settings | **Home** or **Select + Start** pauses gameplay. To switch from Portuguese, choose **Idioma** and press left or right. |
+| Confirm or go back in HD menus | Green **A** or **Start** to confirm, red **B** to cancel. On the keyboard use **Enter** and **Esc**. |
+| Save or load | **Shift + F1–F10** saves to one of ten slots. **F1–F10** loads that slot. Back up the `Jogo/saves` folder before updating. |
+| Display and sound | **Alt + Enter** toggles fullscreen. **Shift + P** pauses. Numpad **+** and **−** adjust volume. |
+| Watch the bot | Open `Assistir-Bot.cmd` for a scripted demonstration with its own three-life setting. |
+
+**Controller setup.** Connect up to two compatible gamepads, joysticks or arcade adapters over USB or Bluetooth. Detection depends on the Windows driver and SDL. Connect during play, swap P1 and P2, or use keyboard and controller together. Remap buttons, axes and hat switches, set the dead zone from 10% to 90%, or restore defaults. Profiles are saved by device model and port. Edit `Jogo/keybinds.ini` with the game closed for keyboard bindings. Video, audio and language choices persist between sessions.
+
+**Cheats.** Under **Controls and cheats**, enable infinite lives, infinite bombs or automatic fire independently for each player. Infinite resources keep at least three lives or bombs available. Automatic fire shoots without holding a button. Cheats start off each time you launch. Turning them off leaves any resources already granted, including those captured in a save.
+
+**Stage select.** Pick stage 1–8 and confirm twice. **Save first.** This replaces the current run with a single-player starting point with three lives and three bombs. Score and equipment come from that stage's snapshot. Existing save slots are untouched.
 
 ### Building the base game
 
@@ -38,11 +78,51 @@ This unofficial fan project uses [SNESRecomp](https://github.com/RetroPortingToo
 
 Projeto independente de recompilação para Windows x64 e remasterização de Raiden Trad (SNES, USA). O código inclui os modos Clássico HD e Remaster, suporte a controles, menus em dez idiomas, seleção de fases, indicadores laterais e ferramentas de análise gráfica.
 
-### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/latest)
+### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
 
-Baixe o ZIP para Windows em **Assets**, extraia a pasta inteira e abra **Iniciar.exe**. Na primeira execução, selecione sua ROM de **Raiden Trad (USA)** para SNES em formato .sfc, .smc ou .zip. A ROM não acompanha o download. O launcher verifica a versão, guarda uma cópia em `Jogo/raiden.sfc` e prepara as oito fases localmente. Nas próximas execuções, o jogo abre direto.
+Baixe o ZIP para Windows pelo link acima, extraia a pasta inteira e abra **Iniciar.exe**. Na primeira execução, selecione sua ROM de **Raiden Trad (USA)** para SNES em formato .sfc, .smc ou .zip. **A ROM não acompanha o download.** O launcher aceita uma imagem de 1 MiB com ou sem cabeçalho de 512 bytes. O launcher verifica a versão, guarda uma cópia em `Jogo/raiden.sfc` e prepara as oito fases localmente. Nas próximas execuções, o jogo abre direto.
 
 O pacote inclui gráficos, bibliotecas, traduções e [guia de controles](Definitiva/Guia.txt). Requer Windows 10 ou 11 x64 com .NET Framework 4.8 e driver com OpenGL. Não é preciso instalar ferramentas de desenvolvimento.
+
+### O que mudou em relação ao SNES?
+
+O jogo mantém as oito fases, as armas, os chefes e o modo para dois jogadores do original. A versão para PC acrescenta dois modos visuais e processamento de áudio opcional. Você pode combinar qualquer modo visual com qualquer opção de áudio.
+
+| Recurso | O que a versão para PC oferece |
+| --- | --- |
+| Remaster | Novas artes para as naves dos jogadores, inimigos, canhões de solo, chefes e cenários das oito fases. Disparos, mísseis, explosões e a onda de choque da bomba foram redesenhados. |
+| Clássico em HD | Amplia os pixels do SNES, inclusive na abertura e no placar. Combine com o áudio original para chegar mais perto da experiência do cartucho. |
+| Fase 6 | O Remaster acelera os trechos vazios no início e na aproximação do chefe. O Clássico em HD mantém o ritmo original. |
+| Menus e textos | Menus, placar e resultados de fase redesenhados. A mensagem final usa letras retrô com degradê. As opções originais do SNES continuam acessíveis. |
+| Formato | Escolha 8:7 ou 16:9. Ambos preservam a área de combate inteira em 8:7. O formato panorâmico acrescenta painéis laterais sem esticar a imagem nem revelar inimigos extras. No Clássico em HD, as laterais são decorativas. |
+| Resolução | Tela cheia na resolução da área de trabalho ou janela em 720p, 900p, 1080p, 1440p ou 2160p. A composição interna é de 1024 × 896 ou 1600 × 900 com os painéis. |
+| Áudio | Alterne entre a mixagem original do SNES e a remasterizada, com equalização, realce dos ataques, maior abertura estéreo e limitação de picos. As músicas e os efeitos sonoros vêm do jogo original. |
+| Idiomas | Português (padrão), inglês, chinês simplificado, hindi, espanhol, árabe, francês, bengali, indonésio e urdu. A seleção vale para menus, mensagens e encerramento. Logotipos e nomes próprios mantêm a apresentação original. |
+
+#### Estatísticas ao vivo no Remaster em 16:9
+
+![Fase 7 com a onda de choque da bomba, dano por segundo e níveis das armas](docs/stage-7.png)
+
+- **Em modo solo**, o painel esquerdo mostra pontos, vidas, bombas, medalhas e fase. O direito mostra abates, dano por segundo (DPS), ícones e barras de nível da arma principal e dos mísseis. O cinza indica que o equipamento está ausente.
+- **Abates** contam os alvos destruídos na fase atual. Partes destrutíveis de chefes podem contar separadamente. **DPS** soma a vida retirada dos alvos nos últimos 60 quadros de jogo. Carregar uma partida ou trocar de fase zera os dois contadores.
+- **Em dupla local**, cada lado mostra o equipamento e os recursos de um jogador. Abates e DPS são totais da equipe.
+
+#### Controles, cheats e salvamento
+
+| Ação | Como usar |
+| --- | --- |
+| Mover, atirar e lançar bomba | Setas, **Z** e **A** no teclado, respectivamente. |
+| Abrir configurações | **Home** ou **Select + Start** suspende a partida. Para mudar o idioma, escolha **Idioma** e pressione esquerda ou direita. |
+| Confirmar ou voltar nos menus HD | **A** verde ou **Start** confirma. **B** vermelho cancela. No teclado, use **Enter** e **Esc**. |
+| Salvar ou carregar | **Shift + F1 a F10** salva em um dos dez espaços. **F1 a F10** carrega o espaço correspondente. Faça uma cópia da pasta `Jogo/saves` antes de atualizar. |
+| Tela e som | **Alt + Enter** alterna a tela cheia. **Shift + P** pausa. **+** e **−** do teclado numérico ajustam o volume. |
+| Assistir ao bot | Abra `Assistir-Bot.cmd` para ver uma demonstração automática com roteiro próprio de três vidas. |
+
+**Configuração dos controles.** Conecte até dois controles, joysticks ou adaptadores de arcade compatíveis por USB ou Bluetooth. O reconhecimento depende do driver do Windows e da SDL. É possível conectar durante a partida, inverter P1 e P2 e combinar teclado com controle. Remapeie botões, eixos e direcional POV, ajuste a zona morta de 10% a 90% ou restaure o padrão. Os perfis ficam salvos por modelo e porta. Para mudar as teclas, edite `Jogo/keybinds.ini` com o jogo fechado. As preferências de vídeo, áudio e idioma ficam salvas entre sessões.
+
+**Cheats.** Em **Controles e cheats**, ative vidas infinitas, bombas infinitas ou tiro automático separadamente para cada jogador. Vidas e bombas infinitas mantêm uma reserva mínima de três. O tiro automático dispara sem segurar o botão. As ajudas começam desligadas a cada execução. Desativá-las mantém os recursos já recebidos, inclusive os registrados ao salvar.
+
+**Seleção de fase.** Escolha uma fase de 1 a 8 e confirme duas vezes. **Salve antes de trocar.** O seletor substitui a partida atual por uma entrada individual com três vidas e três bombas. Pontuação e equipamentos vêm da cena de entrada da fase. Os salvamentos anteriores permanecem intactos.
 
 ### Compilação base
 
