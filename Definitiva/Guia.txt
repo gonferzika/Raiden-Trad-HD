@@ -1,8 +1,11 @@
-RAIDEN TRAD HD    /    Edição definitiva para Windows x64
+﻿RAIDEN TRAD HD    /    Edição definitiva para Windows x64
 
-Extraia a pasta inteira em um local com permissão de escrita. Abra Iniciar.exe.
-Iniciar.exe usa o .NET Framework do Windows. O jogo usa OpenGL. O pacote local inclui
-a ROM fornecida para este projeto. Guarde esta cópia para uso pessoal.
+Extraia o ZIP inteiro em uma pasta com permissão de escrita no Windows 10 ou 11 x64.
+Abra Iniciar.exe e selecione sua ROM de Raiden Trad (USA) para SNES.
+São aceitos .sfc, .smc ou .zip, com ou sem cabeçalho de 512 bytes.
+O launcher verifica o arquivo e guarda uma cópia local em Jogo/raiden.sfc.
+A partir da segunda execução o jogo abre direto. A ROM não acompanha o pacote.
+Requer .NET Framework 4.8 e driver de vídeo com OpenGL. Não é preciso compilar.
 
 JOGAR
 Enter inicia e confirma. Use as setas para se mover, Z para atirar, A para bomba.

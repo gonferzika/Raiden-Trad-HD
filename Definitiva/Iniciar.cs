@@ -11,6 +11,87 @@ class Iniciar {
     static readonly string dir=Path.Combine(root,"Jogo");
     static readonly string profile=Path.Combine(dir,"preferencias.txt");
     static readonly string[] sizes={"Tela cheia","1280x720","1600x900","1920x1080","2560x1440","3840x2160"};
+    const string expected="5fd7666e509f9d3cf1fd6b209dc22f2f3848f74eae7b83239d1090e031fc6df2";
+    const int size=1048576;
+    static string Digest(byte[] bytes){
+        using(var h=System.Security.Cryptography.SHA256.Create())
+            return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+    }
+    static byte[] ReadRom(Stream input,long length){
+        if(length!=size && length!=size+512)return null;
+        using(var reader=new BinaryReader(input)){
+            if(length!=size)reader.ReadBytes(512);
+            var data=reader.ReadBytes(size);
+            return data.Length==size && Digest(data)==expected?data:null;
+        }
+    }
+    static byte[] LoadRom(string path){
+        using(var f=File.OpenRead(path)){
+            if(!path.EndsWith(".zip",StringComparison.OrdinalIgnoreCase))return ReadRom(f,f.Length);
+            using(var zip=new System.IO.Compression.ZipArchive(f,System.IO.Compression.ZipArchiveMode.Read)){
+                foreach(var e in zip.Entries){
+                    if(e.Length!=size && e.Length!=size+512)continue;
+                    using(var stream=e.Open()){
+                        var data=ReadRom(stream,e.Length);
+                        if(data!=null)return data;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+    static void Store(string path,byte[] data){
+        string tmp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try{
+            File.WriteAllBytes(tmp,data);
+            if(File.Exists(path))File.Replace(tmp,path,null);
+            else File.Move(tmp,path);
+        }finally{if(File.Exists(tmp))File.Delete(tmp);}
+    }
+    static void PrepareStages(byte[] rom){
+        string pack=Path.Combine(dir,"pack");
+        for(int n=1;n<=8;n++){
+            string path=Path.Combine(pack,"fase"+n+".state");
+            if(!File.Exists(path+".delta")&&File.Exists(path))continue;
+            using(var r=new BinaryReader(File.OpenRead(path+".delta"))){
+                string hash=Encoding.ASCII.GetString(r.ReadBytes(64));
+                if(File.Exists(path)&&new FileInfo(path).Length<2097152&&Digest(File.ReadAllBytes(path))==hash)continue;
+                byte[] data=r.ReadBytes(1239585);
+                while(r.BaseStream.Position<r.BaseStream.Length){
+                    int dst=r.ReadInt32(),src=r.ReadInt32(),len=r.ReadInt32();
+                    Buffer.BlockCopy(rom,src,data,dst,len);
+                }
+                if(Digest(data)!=hash)throw new InvalidDataException("Pacote incompleto. Extraia o ZIP novamente.");
+                Store(path,data);
+            }
+        }
+    }
+    static bool PrepareRom(bool silent,string import){
+        string dest=Path.Combine(dir,"raiden.sfc");
+        byte[] rom=null;
+        if(import!=null)rom=LoadRom(import);
+        else if(File.Exists(dest)&&new FileInfo(dest).Length==size)rom=LoadRom(dest);
+        while(rom==null){
+            if(silent)throw new InvalidDataException("ROM inválida. Use Raiden Trad (USA).");
+            using(var dialog=new OpenFileDialog()){
+                dialog.Title="Selecione sua ROM de Raiden Trad (USA) para SNES";
+                dialog.Filter="Raiden Trad (USA)|*.sfc;*.smc;*.zip|Todos os arquivos|*.*";
+                dialog.RestoreDirectory=true;
+                if(dialog.ShowDialog()!=DialogResult.OK)return false;
+                try{rom=LoadRom(dialog.FileName);}
+                catch(IOException){rom=null;}
+                catch(InvalidDataException){rom=null;}
+                catch(UnauthorizedAccessException){rom=null;}
+                if(rom==null)MessageBox.Show("Não foi possível validar o arquivo. Selecione Raiden Trad (USA) para SNES em .sfc, .smc ou .zip.","Raiden Trad HD",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+            }
+        }
+        PrepareStages(rom);
+        if(!File.Exists(dest)||new FileInfo(dest).Length!=size||LoadRom(dest)==null){
+            if(File.Exists(dest))File.Move(dest,dest+"."+Guid.NewGuid().ToString("N")+".bak");
+            Store(dest,rom);
+        }
+        return true;
+    }
     static Process StartGame(int aspect,int audio,int resolution,bool bot,bool check,int mode,int lang){
         string ini=Path.Combine(dir,"config.ini");
         string cfg=File.ReadAllText(ini);
@@ -46,6 +127,8 @@ class Iniciar {
         try{
             int[] opt={0,0,0,0,0},limit={2,2,6,2,10};
             bool test=args.Length>0&&args[0]=="--teste";
+            bool importing=args.Length==2&&args[0]=="--importar";
+            if(!PrepareRom(test||importing,importing?args[1]:null)||importing)return 0;
             bool bot=args.Length>0&&args[0]=="--bot";
             string[] values=test?args:File.Exists(profile)?File.ReadAllLines(profile):new string[0];
             for(int i=0;i<opt.Length;i++){
@@ -62,7 +145,7 @@ class Iniciar {
                 return p.ExitCode;
             }
         }catch(Exception e){
-            if(args.Length>0&&args[0]=="--teste")File.WriteAllText(Path.Combine(root,"falha.txt"),e.ToString());
+            if(args.Length>0&&(args[0]=="--teste"||args[0]=="--importar"))File.WriteAllText(Path.Combine(root,"falha.txt"),e.ToString());
             else MessageBox.Show(e.Message,"Raiden Trad HD");
             return 1;
         }

@@ -2,7 +2,11 @@
 
 Projeto independente de recompilação para Windows x64 e remasterização de Raiden Trad (SNES, USA). O código inclui os modos Clássico HD e Remaster, suporte a controles, menus em dez idiomas, seleção de fases, indicadores laterais e ferramentas de análise gráfica.
 
-**Este repositório contém código-fonte e ferramentas.** A ROM, os recursos gráficos do pacote HD, os estados de jogo, as dependências binárias e o instalador ficam fora do Git. A compilação base exige uma cópia própria da ROM. Para reproduzir o Remaster completo e os testes visuais também são necessários os recursos e estados locais.
+## [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/latest)
+
+Baixe o ZIP para Windows em **Assets**, extraia a pasta inteira e abra **Iniciar.exe**. Na primeira execução, selecione sua ROM de **Raiden Trad (USA)** para SNES em formato .sfc, .smc ou .zip. A ROM não acompanha o download. O launcher verifica a versão, guarda uma cópia em `Jogo/raiden.sfc` e prepara as oito fases localmente. Nas próximas execuções, o jogo abre direto.
+
+O pacote inclui gráficos, bibliotecas, traduções e [guia de controles](Definitiva/Guia.txt). Requer Windows 10 ou 11 x64 com .NET Framework 4.8 e driver com OpenGL. Não é preciso instalar ferramentas de desenvolvimento.
 
 ## Compilação base
 
@@ -17,7 +21,7 @@ Projeto independente de recompilação para Windows x64 e remasterização de Ra
 
 - [Runtime e renderização](overlay/snesrecomp/runner/src/desktop) incluem controles, HUD, efeitos e lógica das fases.
 - [HD](HD) contém as ferramentas gráficas das oito fases.
-- [Definitiva](Definitiva) reúne o launcher, as traduções e os testes da edição local. Os scripts de empacotamento são para uso local e incluem a ROM no ZIP. Não publique o ZIP.
+- [Definitiva](Definitiva) reúne o launcher, as traduções e os testes. Com os recursos locais, use `publicar.py` para gerar o ZIP sem ROM e `teste_release.py` para verificá-lo. O script `pacote.py` gera uma cópia pessoal **com ROM** que deve ficar fora das releases.
 - [Desempenho](Definitiva/Desempenho.md) registra medições de 24 cenas. Os testes dependem de estados salvos no laboratório local.
 
 ## Créditos e licenças
