@@ -1,4 +1,4 @@
-# Raiden Trad HD
+# Raiden Trad HD — Recomp & Remaster
 
 [English](#english) · [Português](#português)
 
