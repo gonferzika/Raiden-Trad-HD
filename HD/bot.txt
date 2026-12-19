@@ -1,0 +1,2 @@
+wait 2250
+forcepoke 1c57 03

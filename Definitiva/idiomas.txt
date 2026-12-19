@@ -1,0 +1,136 @@
+﻿LANG|Português|English|中文|हिन्दी|Español|العربية|Français|বাংলা|Indonesia|اردو
+IDIOMA|Idioma|Language|语言|भाषा|Idioma|اللغة|Langue|ভাষা|Bahasa|زبان
+CONFIGURACAO|Configuração|Settings|设置|सेटिंग्स|Ajustes|الإعدادات|Réglages|সেটিংস|Pengaturan|ترتیبات
+VISUAL|Visual|Graphics|画面|ग्राफ़िक्स|Gráficos|الرسومات|Graphismes|গ্রাফিক্স|Grafis|گرافکس
+AUDIO|Áudio|Audio|音频|ऑडियो|Audio|الصوت|Audio|অডিও|Audio|آواز
+FORMATO|Formato|Aspect ratio|画面比例|अनुपात|Proporción|نسبة العرض|Format|অনুপাত|Rasio layar|تناسب
+TELA|Tela|Display|显示|स्क्रीन|Pantalla|الشاشة|Écran|স্ক্রিন|Layar|اسکرین
+TELA CHEIA|Tela cheia|Fullscreen|全屏|पूर्ण स्क्रीन|Pantalla completa|ملء الشاشة|Plein écran|পূর্ণ পর্দা|Layar penuh|پوری اسکرین
+CLASSICO HD|Clássico em HD|Classic HD|高清经典版|क्लासिक HD|Clásico HD|كلاسيكي HD|Classique HD|ক্লাসিক HD|Klasik HD|کلاسک HD
+REMASTER|Remaster|Remastered|重制版|रीमास्टर|Remasterizado|محسّن|Remastérisé|রিমাস্টার|Remaster|ری ماسٹر
+ORIGINAL|Original|Original|原版|मूल|Original|أصلي|Original|মূল|Asli|اصل
+CONTROLES E CHEATS|Controles e cheats|Controls and cheats|控制与秘籍|नियंत्रण और चीट|Mandos y trucos|التحكم والغش|Commandes et codes|কন্ট্রোল ও চিট|Kontrol dan cheat|کنٹرول اور چیٹس
+OPCOES DO SNES|Opções do SNES|SNES options|原版设置|SNES विकल्प|Opciones de SNES|خيارات SNES|Options SNES|SNES বিকল্প|Opsi SNES|SNES کے اختیارات
+VOLTAR AO JOGO|Voltar ao jogo|Resume game|返回游戏|खेल में लौटें|Volver al juego|العودة للعبة|Reprendre|খেলায় ফিরুন|Lanjut bermain|کھیل میں واپس جائیں
+SELECT REABRE ESTE MENU|Select reabre este menu|Select reopens this menu|按 Select 返回本菜单|Select से यह मेन्यू खोलें|Select vuelve a este menú|اضغط Select لإعادة فتح القائمة|Select rouvre ce menu|Select দিয়ে এই মেনু খুলুন|Select membuka menu ini lagi|Select سے یہ مینو دوبارہ کھولیں
+SELECT   OPCOES HD|Select · Opções HD|Select · HD options|Select · 高清设置|Select · HD विकल्प|Select · Opciones HD|Select · خيارات HD|Select · Options HD|Select · HD বিকল্প|Select · Opsi HD|Select · HD اختیارات
+JOGADOR|Jogador|Player|玩家|खिलाड़ी|Jugador|اللاعب|Joueur|খেলোয়াড়|Pemain|کھلاڑی
+VIDAS INFINITAS|Vidas infinitas|Infinite lives|无限生命|अनंत जीवन|Vidas infinitas|حياة غير محدودة|Vies infinies|অসীম জীবন|Nyawa tak terbatas|لامحدود جانیں
+BOMBAS INFINITAS|Bombas infinitas|Infinite bombs|无限炸弹|अनंत बम|Bombas infinitas|قنابل غير محدودة|Bombes infinies|অসীম বোমা|Bom tak terbatas|لامحدود بم
+TIRO AUTOMATICO|Tiro automático|Auto fire|自动射击|स्वचालित फ़ायर|Disparo automático|إطلاق تلقائي|Tir automatique|স্বয়ংক্রিয় গুলি|Tembak otomatis|خودکار فائر
+CONFIGURAR CONTROLE|Configurar controle|Map controller|配置手柄|कंट्रोलर सेट करें|Configurar mando|إعداد وحدة التحكم|Configurer la manette|কন্ট্রোলার সেট করুন|Atur kontroler|کنٹرولر سیٹ کریں
+TROCAR CONTROLES|Trocar controles|Swap controllers|交换手柄|कंट्रोलर बदलें|Intercambiar mandos|تبديل وحدات التحكم|Inverser les manettes|কন্ট্রোলার বদলান|Tukar kontroler|کنٹرولر بدلیں
+DESLIGAR CHEATS|Desligar cheats|Disable all cheats|关闭全部秘籍|सभी चीट बंद करें|Desactivar trucos|إيقاف كل الغش|Désactiver les codes|সব চিট বন্ধ করুন|Matikan semua cheat|تمام چیٹس بند کریں
+SEM PAD|Sem controle|No controller|未连接|कनेक्ट नहीं|Sin mando|غير متصل|Non connectée|সংযুক্ত নেই|Terputus|منسلک نہیں
+GAMEPAD|Controle|Gamepad|手柄|गेमपैड|Mando|يد تحكم|Manette|গেমপ্যাড|Gamepad|گیم پیڈ
+JOYSTICK|Joystick|Joystick|摇杆|जॉयस्टिक|Palanca|عصا تحكم|Joystick|জয়স্টিক|Joystick|جوائے اسٹک
+ZONA MORTA|Zona morta|Dead zone|摇杆死区|डेड ज़ोन|Zona muerta|المنطقة الميتة|Zone morte|ডেড জোন|Zona mati|ڈیڈ زون
+RESTAURAR PADRAO|Restaurar padrão|Reset defaults|恢复默认|डिफ़ॉल्ट बहाल करें|Restablecer|استعادة الافتراضي|Réinitialiser|ডিফল্ট ফেরান|Pulihkan bawaan|ڈیفالٹ بحال کریں
+VOLTAR|Voltar|Back|返回|वापस|Volver|رجوع|Retour|ফিরুন|Kembali|واپس
+AGUARDANDO|Aguardando|Waiting|等待输入|प्रतीक्षा|Esperando|انتظار|En attente|অপেক্ষা|Menunggu|انتظار
+CIMA|Cima|Up|上|ऊपर|Arriba|أعلى|Haut|উপরে|Atas|اوپر
+BAIXO|Baixo|Down|下|नीचे|Abajo|أسفل|Bas|নিচে|Bawah|نیچے
+ESQUERDA|Esquerda|Left|左|बाएँ|Izquierda|يسار|Gauche|বামে|Kiri|بائیں
+DIREITA|Direita|Right|右|दाएँ|Derecha|يمين|Droite|ডানে|Kanan|دائیں
+B  DISPARO|B · Disparo|B · Fire|B · 射击|B · गोली|B · Disparo|B · إطلاق|B · Tir|B · গুলি|B · Tembak|B · فائر
+Y  BOMBA|Y · Bomba|Y · Bomb|Y · 炸弹|Y · बम|Y · Bomba|Y · قنبلة|Y · Bombe|Y · বোমা|Y · Bom|Y · بم
+AUTO|Auto|Auto|自动|स्वतः|Auto|تلقائي|Auto|স্বয়ংক্রিয়|Otomatis|خودکار
+ON|Sim|On|开|चालू|Sí|تشغيل|Oui|চালু|Aktif|آن
+OFF|Não|Off|关|बंद|No|إيقاف|Non|বন্ধ|Mati|آف
+MOVA OU APERTE NO CONTROLE    ESC CANCELA|Mova ou aperte um botão · Esc cancela|Move or press a button · Esc cancels|移动摇杆或按键 · Esc 取消|दिशा या बटन दबाएँ · Esc रद्द|Mueve o pulsa un botón · Esc cancela|حرّك أو اضغط زرًا · Esc للإلغاء|Bougez ou appuyez · Échap annule|নড়ান বা বোতাম চাপুন · Esc বাতিল|Gerakkan atau tekan tombol · Esc batal|حرکت دیں یا بٹن دبائیں · Esc منسوخ
+CONECTE O CONTROLE    ESC VOLTA|Conecte o controle · Esc volta|Connect controller · Esc to return|连接手柄 · Esc 返回|कंट्रोलर जोड़ें · Esc वापस|Conecta el mando · Esc para volver|صل وحدة التحكم · Esc للرجوع|Branchez la manette · Échap pour revenir|কন্ট্রোলার যুক্ত করুন · Esc ফিরুন|Hubungkan kontroler · Esc kembali|کنٹرولر جوڑیں · Esc واپسی
+PRESENTED BY|Apresentado por|Presented by|出品方|प्रस्तुति|Presentado por|تقديم|Présenté par|উপস্থাপনায়|Dipersembahkan oleh|پیشکش
+LICENSED BY NINTENDO|Licenciado pela Nintendo|Licensed by Nintendo|任天堂授权|Nintendo से लाइसेंस प्राप्त|Con licencia de Nintendo|بترخيص من نينتندو|Sous licence Nintendo|Nintendo-এর লাইসেন্সে|Berlisensi Nintendo|نینٹینڈو کے لائسنس سے
+PRESS START|Aperte Start|Press Start|按 Start 开始|Start दबाएँ|Pulsa Start|اضغط Start|Appuyez sur Start|Start চাপুন|Tekan Start|Start دبائیں
+TOP 10|10 melhores|Top 10|前十名|शीर्ष 10|Los 10 mejores|أفضل عشرة|Top 10|সেরা ১০|10 terbaik|بہترین ۱۰
+RANK|Posição|Rank|名次|स्थान|Puesto|الترتيب|Rang|স্থান|Peringkat|درجہ
+SCORE|Pontos|Score|得分|अंक|Puntos|النقاط|Score|স্কোর|Skor|اسکور
+1 PLAYER|1 jogador|1 player|单人游戏|एक खिलाड़ी|1 jugador|لاعب واحد|1 joueur|একজন খেলোয়াড়|1 pemain|ایک کھلاڑی
+2 PLAYERS|2 jogadores|2 players|双人游戏|दो खिलाड़ी|2 jugadores|لاعبان|2 joueurs|দুই খেলোয়াড়|2 pemain|دو کھلاڑی
+CONFIGURATION|Configuração|Configuration|设置|सेटिंग्स|Configuración|الإعدادات|Configuration|সেটিংস|Pengaturan|ترتیبات
+HERO|Vidas|Lives|生命|जीवन|Vidas|المحاولات|Vies|জীবন|Nyawa|جانیں
+BOMBER|Bombas|Bombs|炸弹|बम|Bombas|القنابل|Bombes|বোমা|Bom|بم
+CREDIT|Créditos|Credits|次数|क्रेडिट|Créditos|الرصيد|Crédits|ক্রেডিট|Kredit|کریڈٹ
+LEVEL|Dificuldade|Difficulty|难度|कठिनाई|Dificultad|الصعوبة|Difficulté|কঠিনতা|Kesulitan|مشکل
+RAPID|Tiro rápido|Rapid fire|连射|तेज़ फ़ायर|Tiro rápido|إطلاق سريع|Tir rapide|দ্রুত গুলি|Tembak cepat|تیز فائر
+B.G.M.|Música|Music|音乐|संगीत|Música|الموسيقى|Musique|সংগীত|Musik|موسیقی
+S.E.|Efeitos|Effects|音效|ध्वनि प्रभाव|Efectos|المؤثرات|Effets|শব্দ|Efek|اثرات
+EXIT|Sair|Exit|退出|बाहर|Salir|خروج|Quitter|প্রস্থান|Keluar|باہر
+NAME OF B.G.M.|Nome da faixa|Track name|曲名|धुन का नाम|Nombre de pista|اسم المقطوعة|Titre du morceau|সুরের নাম|Judul lagu|دھن کا نام
+EASY|Fácil|Easy|简单|आसान|Fácil|سهل|Facile|সহজ|Mudah|آسان
+SEMIEASY|Moderado|Moderate|较易|सरल|Moderado|معتدل|Modéré|মাঝারি|Sedang|معتدل
+NORMAL|Normal|Normal|普通|सामान्य|Normal|عادي|Normal|সাধারণ|Normal|عام
+HARD|Difícil|Hard|困难|कठिन|Difícil|صعب|Difficile|কঠিন|Sulit|مشکل
+PRO|Especialista|Expert|专家|विशेषज्ञ|Experto|خبير|Expert|বিশেষজ্ঞ|Ahli|ماہر
+STOP|Parar|Stop|停止|रोकें|Detener|إيقاف|Arrêt|থামুন|Berhenti|روکیں
+GALLANTRY|Bravura|Gallantry|英勇|वीरता|Valentía|البسالة|Bravoure|বীরত্ব|Keberanian|بہادری
+LIGHTNING WAR|Guerra relâmpago|Lightning War|闪电战|बिजली युद्ध|Guerra relámpago|حرب خاطفة|Guerre éclair|ঝটিকা যুদ্ধ|Perang kilat|بجلی جیسی جنگ
+ROUGH AND TUMBLE|Luta feroz|Rough and Tumble|混战|घमासान|Combate feroz|معركة شرسة|Mêlée|তুমুল লড়াই|Pertarungan sengit|گھمسان
+FIGHTING THUNDER|Trovão de batalha|Fighting Thunder|战雷|युद्ध की गर्जना|Trueno de batalla|رعد المعركة|Tonnerre de guerre|যুদ্ধের বজ্রধ্বনি|Guntur tempur|جنگ کی گرج
+GO TO BLAZES!|Vá para o inferno!|Go to Blazes!|见鬼去吧！|भाड़ में जाओ!|¡Al infierno!|إلى الجحيم!|Au diable !|গোল্লায় যাও!|Pergi ke neraka!|جہنم میں جاؤ!
+CONTINUE|Continuar|Continue|继续|जारी रखें|Continuar|متابعة|Continuer|চালিয়ে যান|Lanjut|جاری رکھیں
+NAME REGIST|Registrar nome|Enter name|输入姓名|नाम दर्ज करें|Introducir nombre|أدخل الاسم|Entrez votre nom|নাম লিখুন|Masukkan nama|نام درج کریں
+OPENING|Abertura|Opening|开场|आरंभ|Apertura|المقدمة|Ouverture|সূচনা|Pembukaan|ابتدا
+ENDING|Encerramento|Ending|结局|समापन|Final|النهاية|Fin|সমাপ্তি|Penutup|اختتام
+INTER MISSION|Intervalo|Intermission|幕间|मध्यांतर|Intermedio|استراحة|Entracte|বিরতি|Jeda|وقفہ
+STAGE|Fase|Stage|关卡|चरण|Fase|المرحلة|Niveau|পর্ব|Tahap|مرحلہ
+LIVES|Vidas|Lives|生命|जीवन|Vidas|المحاولات|Vies|জীবন|Nyawa|جانیں
+BOMBS|Bombas|Bombs|炸弹|बम|Bombas|القنابل|Bombes|বোমা|Bom|بم
+1P SCORE|Pontos P1|1P score|玩家一得分|अंक P1|Puntos J1|نقاط اللاعب ١|Score J1|স্কোর P1|Skor P1|اسکور P1
+2P SCORE|Pontos P2|2P score|玩家二得分|अंक P2|Puntos J2|نقاط اللاعب ٢|Score J2|স্কোর P2|Skor P2|اسکور P2
+GAME OVER|Fim de jogo|Game over|游戏结束|खेल समाप्त|Fin del juego|انتهت اللعبة|Partie terminée|খেলা শেষ|Permainan berakhir|کھیل ختم
+CLEAR|Fase concluída|Stage clear|通关|चरण पूरा|Fase superada|اكتملت المرحلة|Niveau terminé|পর্ব শেষ|Tahap selesai|مرحلہ مکمل
+BONUS|Bônus|Bonus|奖励|बोनस|Bonificación|مكافأة|Bonus|বোনাস|Bonus|بونس
+PTS.|pts.|pts.|分|अंक|pts.|نقطة|pts|পয়েন্ট|poin|پوائنٹس
+PCS.|un.|pcs.|个|इकाई|uds.|وحدة|unités|টি|unit|عدد
+CONTROL|Controle|Controller|手柄|कंट्रोलर|Mando|وحدة التحكم|Manette|কন্ট্রোলার|Kontroler|کنٹرولر
+FALHA AO SALVAR PERFIL|Erro ao salvar perfil|Profile save failed|保存配置失败|प्रोफ़ाइल नहीं सहेजी गई|Error al guardar perfil|تعذر حفظ الملف|Échec de sauvegarde|প্রোফাইল সংরক্ষণ ব্যর্থ|Gagal menyimpan profil|پروفائل محفوظ نہیں ہوا
+FALHA AO ALTERAR TELA|Erro ao mudar a tela|Display change failed|显示设置失败|स्क्रीन नहीं बदली|Error de pantalla|تعذر تغيير الشاشة|Échec de l’affichage|স্ক্রিন বদলানো যায়নি|Gagal mengubah layar|اسکرین تبدیل نہیں ہوئی
+FALHA AO SALVAR AJUSTES|Erro ao salvar ajustes|Could not save settings|设置保存失败|सेटिंग्स नहीं सहेजी गईं|Error al guardar|تعذر حفظ الإعدادات|Échec de sauvegarde|সেটিংস সংরক্ষণ ব্যর্থ|Gagal menyimpan opsi|ترتیبات محفوظ نہیں ہوئیں
+DEFINITIVE|Edição|Definitive|终极|अंतिम|Edición|النسخة|Édition|চূড়ান্ত|Edisi|حتمی
+EDITION|Definitiva|Edition|版|संस्करण|Definitiva|النهائية|définitive|সংস্করণ|Definitif|ایڈیشن
+CLASSIC|Clássico|Classic|经典|क्लासिक|Clásico|كلاسيكي|Classique|ক্লাসিক|Klasik|کلاسک
+END0|Parabéns!|Congratulations!|恭喜！|बधाई हो!|¡Felicidades!|تهانينا!|Félicitations !|অভিনন্দন!|Selamat!|مبارک ہو!
+END1|Você preservou a paz na Terra.|You kept peace on Earth.|你守护了地球的和平。|आपने धरती पर शांति बचाई।|Has salvado la paz en la Tierra.|لقد حفظت السلام على الأرض.|Vous avez préservé la paix sur Terre.|আপনি পৃথিবীর শান্তি রক্ষা করেছেন।|Kau menjaga kedamaian di Bumi.|آپ نے زمین پر امن بچا لیا۔
+END2|Os povos do mundo|All the people of the world|全世界的人们|दुनिया के लोग|Los pueblos del mundo|كل شعوب العالم|Les peuples du monde|পৃথিবীর মানুষ|Seluruh umat manusia|دنیا کے لوگ
+END3|jamais esquecerão você,|will never forget you,|永远不会忘记你，|आपको कभी नहीं भूलेंगे,|nunca te olvidarán,|لن تنساك أبدًا،|ne vous oublieront jamais,|আপনাকে কখনো ভুলবে না,|tak akan pernah melupakanmu,|آپ کو کبھی نہیں بھولیں گے،
+END4|herói da Terra.|hero of Earth.|地球的英雄。|धरती के वीर।|héroe de la Tierra.|يا بطل الأرض.|héros de la Terre.|পৃথিবীর বীর।|pahlawan Bumi.|اے زمین کے ہیرو۔
+END5|Sua memória viverá|Your memory will live on|你的事迹|आपकी यादें|Tu recuerdo perdurará|ستبقى ذكراك|Votre souvenir vivra|আপনার স্মৃতি বেঁচে থাকবে|Kenangan tentangmu akan hidup|آپ کی یاد زندہ رہے گی
+END6|para sempre, de geração|forever, from generation|将永远|सदा एक पीढ़ी से|para siempre, de generación|إلى الأبد، جيلًا|à jamais, de génération|চিরকাল, এক প্রজন্ম থেকে|selamanya, dari generasi|ہمیشہ، ایک نسل سے
+END7|em geração.|to generation.|代代相传。|दूसरी पीढ़ी तक रहेंगी।|en generación.|بعد جيل.|en génération.|আরেক প্রজন্মে।|ke generasi.|دوسری نسل تک۔
+END8|Mas lembre-se,|Nevertheless,|但是，|फिर भी,|Sin embargo,|ومع ذلك،|Cependant,|তবু,|Namun,|تاہم،
+END9|é preciso ter em mente|you must bear in mind|请牢记，|याद रखिए कि|debes recordar|عليك أن تتذكر|gardez à l’esprit|মনে রাখবেন|ingatlah bahwa|یاد رکھیں کہ
+END10|que o inimigo|that the enemy|敌人|दुश्मन|que el enemigo|أن العدو|que l’ennemi|শত্রু|musuh|دشمن
+END11|pode atacar de novo.|may attack again.|可能再次来袭。|फिर हमला कर सकता है।|puede volver a atacar.|قد يهاجم مجددًا.|peut revenir à l’attaque.|আবার আক্রমণ করতে পারে।|bisa menyerang lagi.|دوبارہ حملہ کر سکتا ہے۔
+END12|Ninguém sabe quando|Nobody knows when|没有人知道|कोई नहीं जानता|Nadie sabe cuándo|لا أحد يعرف متى|Personne ne sait quand|কেউ জানে না|Tak ada yang tahu kapan|کوئی نہیں جانتا کہ
+END13|virá o próximo ataque.|the next attack will come.|下一次袭击何时到来。|अगला हमला कब होगा।|será el próximo ataque.|سيأتي الهجوم القادم.|viendra la prochaine attaque.|পরের আঘাত কবে আসবে।|serangan berikutnya tiba.|اگلا حملہ کب ہوگا۔
+END14|Quando chegar a hora,|When that time comes,|到那时，|उस समय,|Cuando llegue la hora,|حين يأتي ذلك الوقت،|Le moment venu,|সেই সময় এলে|Saat itu tiba,|جب وہ وقت آئے،
+END15|desejemos a paz e lembremos|let us hope for peace and remember|愿我们祈愿和平，并记住|शांति की कामना करें और याद रखें|deseemos la paz y recordemos|فلنأمل بالسلام ونتذكر|espérons la paix et rappelons-nous|শান্তি কামনা করি আর মনে রাখি|mari berharap damai dan ingat|امن کی دعا کریں اور یاد رکھیں
+END16|que só quem acredita|that only those who believe|只有相信|कि केवल वही लोग|que solo quienes creen|أن من يؤمنون|que seuls ceux qui croient|শুধু যারা বিশ্বাস করে|bahwa hanya mereka yang percaya|کہ صرف وہی لوگ
+END17|na Lenda de Raiden|in the Legend of Raiden|雷电传说的人|जो रेडेन की कथा पर विश्वास करते हैं|en la leyenda de Raiden|بأسطورة رايدن وحدهم|à la légende de Raiden|রাইডেনের কিংবদন্তিতে|pada Legenda Raiden|جو رائیڈن کی داستان پر یقین رکھتے ہیں
+END18|pode salvar a Terra.|can save Earth.|才能拯救地球。|धरती को बचा सकते हैं।|pueden salvar la Tierra.|يستطيعون إنقاذ الأرض.|peuvent sauver la Terre.|তারাই পৃথিবী বাঁচাতে পারে।|yang dapat menyelamatkan Bumi.|زمین کو بچا سکتے ہیں۔
+END19|Deixemos descansar|Let the wings of Raiden|让雷电的双翼|अब रेडेन के पंखों को|Dejemos descansar|فلندع أجنحة رايدن|Laissons les ailes de Raiden|রাইডেনের ডানাকে|Biarkan sayap Raiden|رائیڈن کے پروں کو
+END20|as asas de Raiden por um tempo.|rest for a while.|暂时休息吧。|कुछ देर आराम करने दें।|las alas de Raiden por un tiempo.|ترتاح قليلًا.|se reposer un moment.|কিছুক্ষণ বিশ্রাম দিই।|beristirahat sejenak.|کچھ دیر آرام کرنے دیں۔
+END21|Confiamos nosso futuro|We entrust our future|我们把未来|हम अपना भविष्य|Confiamos nuestro futuro|نأتمن على مستقبلنا|Confions notre avenir|আমাদের ভবিষ্যৎ সঁপে দিই|Kita titipkan masa depan|ہم اپنا مستقبل
+END22|aos que acreditam|to those who believe|托付给那些相信|उन्हें सौंपते हैं जिन्हें भरोसा है|a quienes creen|أولئك الذين يؤمنون|à ceux qui croient|তাদের হাতে যারা বিশ্বাস করে|kepada mereka yang percaya|انہیں سونپتے ہیں جو مانتے ہیں
+END23|na Lenda de Raiden.|in the Legend of Raiden.|雷电传说的人。|रेडेन की कथा पर।|en la leyenda de Raiden.|بأسطورة رايدن.|à la légende de Raiden.|রাইডেনের কিংবদন্তিতে।|pada Legenda Raiden.|رائیڈن کی داستان کو۔
+CONTROL1|Controle P1|Controller P1|手柄 P1|कंट्रोलर P1|Mando P1|وحدة التحكم P1|Manette P1|কন্ট্রোলার P1|Kontroler P1|کنٹرولر P1
+CONTROL2|Controle P2|Controller P2|手柄 P2|कंट्रोलर P2|Mando P2|وحدة التحكم P2|Manette P2|কন্ট্রোলার P2|Kontroler P2|کنٹرولر P2
+OK_MENU|Confirmar|Confirm|确认|पुष्टि|Confirmar|تأكيد|Confirmer|নিশ্চিত করুন|Konfirmasi|تصدیق
+STAGE_MENU|Selecionar fase|Select stage|选择关卡|चरण चुनें|Elegir fase|اختيار المرحلة|Choisir le niveau|পর্ব বাছুন|Pilih tahap|مرحلہ منتخب کریں
+STAGE_ASK|Iniciar fase em 1P e substituir a partida atual?|Start in 1P and replace the current game?|以单人模式开始并替换当前游戏？|वर्तमान खेल छोड़कर एक खिलाड़ी से शुरू करें?|¿Reemplazar la partida actual en modo individual?|بدء مرحلة للاعب واحد بدل اللعبة الحالية؟|Remplacer la partie en cours en mode solo ?|চলতি খেলা ছেড়ে একা শুরু করবেন?|Ganti permainan ini dengan mode satu pemain?|موجودہ کھیل چھوڑ کر ایک کھلاڑی سے شروع کریں؟
+STAGE_FAIL|Falha ao carregar a fase|Stage could not load|关卡加载失败|चरण लोड नहीं हुआ|Error al cargar la fase|تعذر تحميل المرحلة|Échec du chargement|পর্ব লোড হয়নি|Tahap gagal dimuat|مرحلہ لوڈ نہیں ہوا
+MENU_KEYS|← → Alterar|← → Change|← → 更改|← → बदलें|← → Cambiar|← → تغيير|← → Modifier|← → বদলান|← → Ubah|← → بدلیں
+MENU_BIND|Del limpa|Del clears|Del 清除|Del हटाएँ|Del borra|Del للمسح|Suppr efface|Del মুছুন|Del hapus|Del صاف
+ICON_A|A|A|A|A|A|A|A|A|A|A
+ICON_B|B|B|B|B|B|B|B|B|B|B
+KILLS|Abates|Kills|击毁|नष्ट किए|Bajas|تدمير|Destructions|ধ্বংস|Musuh jatuh|تباہ کیے
+TEAMKILLS|Abates da equipe|Team kills|团队击毁|टीम के शिकार|Bajas del equipo|تدمير الفريق|Total équipe|দলের ধ্বংস|Total tim|ٹیم کا مجموعہ
+TEAMDPS|DPS da equipe|Team DPS|团队秒伤|टीम DPS|DPS del equipo|ضرر الفريق بالثانية|DPS équipe|দলের DPS|DPS tim|ٹیم DPS
+WEAPON|Arma|Weapon|武器|हथियार|Arma|السلاح|Arme|অস্ত্র|Senjata|ہتھیار
+SPREAD|Canhão|Cannon|机炮|तोप|Cañón|مدفع|Canon|কামান|Meriam|توپ
+BLUEBEAM|Laser|Laser|激光|लेज़र|Láser|ليزر|Laser|লেজার|Laser|لیزر
+GUIDED|Teleguiado|Homing|追踪弹|लक्ष्यभेदी|Guiado|موجّه|Guidé|লক্ষ্যভেদী|Berpemandu|ہدایت یافتہ
+STRAIGHT|Míssil|Missile|导弹|मिसाइल|Misil|صاروخ|Missile|ক্ষেপণাস্ত্র|Rudal|میزائل
+MEDALS|Medalhas|Medals|勋章|पदक|Medallas|ميداليات|Médailles|পদক|Medali|تمغے
+DAMAGE_SEC|Dano por segundo|Damage per second|每秒伤害|प्रति सेकंड क्षति|Daño por segundo|الضرر في الثانية|Dégâts par seconde|প্রতি সেকেন্ডে ক্ষতি|Kerusakan per detik|فی سیکنڈ نقصان

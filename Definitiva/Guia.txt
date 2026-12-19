@@ -1,0 +1,106 @@
+RAIDEN TRAD HD    /    Edição definitiva para Windows x64
+
+Extraia a pasta inteira em um local com permissão de escrita. Abra Iniciar.exe.
+Iniciar.exe usa o .NET Framework do Windows. O jogo usa OpenGL. O pacote local inclui
+a ROM fornecida para este projeto. Guarde esta cópia para uso pessoal.
+
+JOGAR
+Enter inicia e confirma. Use as setas para se mover, Z para atirar, A para bomba.
+X e S correspondem a A e X do SNES. C e V são L e R. Shift direito é Select.
+Alt + Enter alterna tela cheia. Shift + P pausa. Use + e - do teclado numérico
+para o volume. O controle pode ser conectado durante o jogo. Para configurar as teclas,
+feche o jogo e edite Jogo\keybinds.ini.
+
+Em Assistir-Bot.cmd o roteiro mantém três vidas durante a demonstração.
+Para jogar normalmente, abra Iniciar.exe. O jogo abre direto.
+
+CONFIGURAÇÃO E IDIOMA
+Na tela de título, pressione Start (Enter) e escolha Configuração.
+Durante a partida, use Home ou Select + Start. A partida fica suspensa.
+Com o direcional ou as setas, escolha Idioma e use esquerda ou direita.
+O padrão é português. Também estão disponíveis inglês, chinês simplificado
+(mandarim), hindi, espanhol, árabe, francês, bengali, indonésio e urdu.
+O idioma vale para os menus, mensagens e textos do encerramento. Nomes
+próprios, logotipos e símbolos de botões preservam a identificação original.
+Visual, áudio, formato, tela e idioma ficam salvos em Jogo\preferencias.txt.
+Confirme o tamanho da tela com A, Start ou Enter. Opções do SNES abre os ajustes
+originais. Nessa tela, Select (Shift direito) reabre os ajustes HD.
+
+VISUAL
+Remaster usa as artes redesenhadas e os novos menus. Clássico em HD amplia
+os pixels originais do SNES, inclusive a abertura e o placar. A imagem central
+mantém o formato 8:7. Em 16:9, as laterais do Clássico são decorativas.
+Para a experiência original, escolha também Original do SNES na opção Áudio.
+
+CONTROLES E CHEATS
+Escolha Controles e cheats em Configuração. Para abrir Configuração, use Home
+durante o jogo. No controle, pressione Select + Start juntos. O painel congela
+a partida. Navegue com as setas ou o direcional. Confirme com A verde ou Start
+e volte com B vermelho. No teclado use Enter e Esc nos painéis HD ou X e Z. A opção Jogador alterna entre P1 e P2.
+Os nomes físicos dos botões podem variar no controle de PC.
+
+Em Selecionar fase, use esquerda e direita para escolher de 1 a 8.
+A ou Start abre a confirmação. Repita para entrar ou pressione B para cancelar.
+A troca substitui a partida em andamento por uma entrada de um jogador com
+três vidas e três bombas. A pontuação e as armas vêm da cena de entrada.
+Salve antes de trocar se quiser continuar a partida anterior. A troca de fase
+não altera seus slots de salvamento.
+
+Em Configurar controle, selecione cada comando, confirme, solte o botão e
+pressione o botão desejado ou mova um eixo. Para configurar um analógico,
+registre cada direção separadamente. Del desativa uma atribuição. Esc cancela
+a captura. Use esquerda e direita para ajustar a zona morta entre 10% e 90%.
+Restaurar padrão remove o mapeamento personalizado daquele controle.
+Os perfis são gravados em Jogo\pad-*.txt por modelo SDL e porta.
+Trocar controles inverte P1 e P2 nesta sessão. Para jogar com teclado e um
+controle, deixe o teclado no P1 e troque o controle para o P2.
+
+A SDL reconhece gamepads, joysticks e adaptadores compatíveis com o Windows,
+por USB ou Bluetooth. Modelos sem mapeamento podem usar botões, eixos e POV.
+Se necessário, um arquivo de mapeamentos SDL gamecontrollerdb.txt pode ficar
+na pasta Jogo. Dispositivos que imitam teclado usam keybinds.ini.
+O jogo aceita até dois controles. O reconhecimento depende do driver.
+Se um controle emitir comandos em dobro, verifique se outro programa também
+está emulando um gamepad para o mesmo dispositivo.
+
+Os cheats começam desligados em cada execução. Vidas e bombas infinitas
+mantêm um mínimo de três durante a fase. O tiro automático dispara sozinho.
+Desligar cheats desativa as ajudas de ambos os jogadores e conserva os recursos
+já recebidos. Um save manual pode conter esses recursos. O modo Assistir
+ao bot usa seu próprio roteiro de três vidas, independente deste menu.
+
+PAINÉIS DO REMASTER
+Selecione Remaster e 16:9. Os abates contam alvos destruídos na fase atual.
+Partes destrutíveis de um chefe podem contar separadamente. DPS soma a vida
+retirada dos alvos nos últimos 60 quadros de jogo. Carregar uma partida ou
+mudar de fase reinicia esses contadores. As barras junto aos ícones mostram
+o nível da arma principal e dos mísseis. O cinza indica armamento ausente.
+Em dupla, os abates e o DPS são da equipe. Cada lado mostra as armas de um jogador.
+
+FASE 6
+No Remaster, a abertura e a aproximação do chefe têm rolagem mais rápida
+nos trechos vazios. Para manter o ritmo original, selecione Clássico em HD.
+
+VÍDEO
+16:9 mantém a área de combate 8:7 inteira e exibe painéis laterais.
+8:7 mantém a composição central sem os painéis. Telas com outra proporção podem
+ter barras. As opções em pixels indicam a resolução da janela. A composição HD
+interna é 1024 x 896, ou 1600 x 900 com painéis. Tela cheia usa a área de trabalho.
+Para telas menores, use Tela cheia ou escolha uma janela que caiba no monitor.
+
+ÁUDIO
+Remasterizado aplica equalização, realce de ataques, abertura estéreo e limitação
+de picos à mixagem de música e efeitos do SNES. Original mantém a saída sem
+esse processamento. Alterne o modo em Configuração.
+
+SAVES
+Shift + F1 a F10 salva. F1 a F10 carrega. Os arquivos ficam em Jogo\saves.
+Mantenha cópias de segurança. Para importar um save HD anterior, feche o jogo e
+copie o arquivo .sav para essa pasta, preservando o nome e evitando substituir
+um slot ocupado. As preferências do jogo ficam em Jogo\preferencias.txt.
+
+O pacote mantém o jogo e os saves separados da instalação anterior. Não apague
+a pasta Jogo. Consulte Licencas para os termos dos componentes incluídos.
+
+
+

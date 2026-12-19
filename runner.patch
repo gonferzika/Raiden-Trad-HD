@@ -1,0 +1,299 @@
+diff --git a/runner/src/desktop/host_main.c b/runner/src/desktop/host_main.c
+index c85ab5c..612439a 100644
+--- a/runner/src/desktop/host_main.c
++++ b/runner/src/desktop/host_main.c
+@@ -894,7 +894,9 @@ static void FrameBlendConfigure(void) {
+ #endif
+ }
+ 
++#include "raiden_metrics.h"
+ static void GameReset(void) {
++  rd_reset_metrics();
+   g_enhanced_field_valid = false;
+   SnesPresentationHistoryClear();
+   if (g_game->on_reset) g_game->on_reset();
+@@ -2204,9 +2206,12 @@ static void DrawPpuFrameWithPerf(void) {
+ #endif
+ }
+ 
++static bool rd_enabled;
++static uint32 rd_inputs(void);
+ /* Seat-0 input word the overlays navigate with — the same sources the guest
+  * gets, minus the script (an overlay is a human facility). */
+ static uint32 OverlayNavInputs(void) {
++  if(rd_enabled)return rd_inputs();
+   return g_input_state | g_pad_buttons | g_gamepad[0].axis_buttons
+ #ifdef __ANDROID__
+       | snesrecomp_android_buttons()
+@@ -2969,6 +2974,8 @@ static void RunRasterInspector(bool *running, bool selftest) {
+ }
+ #endif
+ 
++#include "raiden_controls.h"
++#include "raiden_settings.h"
+ /* Save-state browser's modal pump. The guest is FROZEN throughout: this loop
+  * never calls RtlRunFrame and never calls the game's draw_ppu_frame, which is
+  * what makes "save right here" a definite point in time. */
+@@ -3184,6 +3191,8 @@ static void HostWaitForAudioProducer(void) {
+   }
+ }
+ 
++#include "raiden_audio.h"
++static RdMaster rd_device,rd_wav;
+ /* Backend-agnostic device fill. SDL2 calls it from its pull callback; SDL3
+  * calls it to fill a scratch buffer that is then pushed into the stream. */
+ static void FillAudioBuffer(Uint8 *stream, int len) {
+@@ -3198,6 +3207,7 @@ static void FillAudioBuffer(Uint8 *stream, int len) {
+   SDL_memset(stream + (size_t)frames * 2 * sizeof(int16), 0,
+              (size_t)len - (size_t)frames * 2 * sizeof(int16));
+   RtlRenderAudio(samples, frames, 2);
++  rd_master(&rd_device,samples,frames,g_config.audio_freq);
+   const int volume = g_sdl_audio_mixer_volume;
+   if (volume < SNESRECOMP_SDL_MIX_MAXVOLUME) {
+     for (int i = 0; i < frames * 2; ++i)
+@@ -4929,6 +4939,7 @@ static int desktop_main(const SnesDesktopHostGame *game, int argc, char **argv)
+       snprintf(reason,sizeof(reason),"Unable to start Mods: %s",snes_mod_runtime_last_error_c());
+       Die(reason);
+     }
++#if defined(RECOMP_LAUNCHER)
+     const RecompLauncherCModProvider *provider = g_mods_ready ?
+         snes_mod_runtime_launcher_provider_c() : NULL;
+     for (const char *const *required = game->required_mod_packages; *required; ++required) {
+@@ -4943,6 +4954,9 @@ static int desktop_main(const SnesDesktopHostGame *game, int argc, char **argv)
+       }
+       if (!found) Die("Required mod files are missing. Extract the complete download into a new folder and try again. Keep your existing saves and settings.");
+     }
++#else
++    if (*game->required_mod_packages) Die("Required mods need the launcher.");
++#endif
+   }
+ #endif
+ 
+@@ -5523,6 +5537,13 @@ error_reading:;
+     RtlReadSram();
+ 
+   OverlaySelftestPadAttach();
++  rd_test_begin();
++  rd_enabled=getenv("RAIDEN_DEFINITIVE")&&!strcmp(getenv("RAIDEN_DEFINITIVE"),"1");
++  if(rd_enabled){
++    rd_settings_init();
++    FILE *db=fopen("gamecontrollerdb.txt","rb");
++    if(db){fclose(db);SDL_AddGamepadMappingsFromFile("gamecontrollerdb.txt");}
++  }
+   OpenAllGamepads();
+ 
+   if (g_config.autosave && !g_netplay_session)
+@@ -5721,6 +5742,7 @@ error_reading:;
+     HostProfileToken event_profile_start = ProfileStart();
+     if (game->poll_pause && game->poll_pause(g_paused != 0))
+       HandleCommand(kKeys_Pause, true);
++    rd_test_tick(frameCtr);
+     while (SDL_PollEvent(&event)) {
+       if (SnesSecondaryViewsEvent(&event)) continue;
+       if (HandleDeviceEvent(&event))
+@@ -6052,7 +6074,36 @@ error_reading:;
+ 
+     uint32 human = OverlayFilterGuestInput(
+         snes_savestate_menu_filter_guest_input(OverlayNavInputs()));
+-    uint32 inputs = human | (g_gamepad[1].axis_buttons << 12);
++    if(rd_enabled&&!g_netplay_session)human=rd_front_input(human);
++    if(rd_enabled&&capture_mode&&getenv("RAIDEN_TEST_STAGES")&&frameCtr>=200&&frameCtr<=1400&&frameCtr%200==0)
++      rd_start_stage(1+frameCtr/200);
++    rd_test_check(frameCtr);
++    uint32 inputs = rd_enabled?human:human | (g_gamepad[1].axis_buttons << 12);
++    if(rd_enabled&&!g_netplay_session){
++      static bool was_menu;
++      uint32 nav=OverlayNavInputs();
++      bool held=(SDL_GetWindowFlags(g_window)&SDL_WINDOW_INPUT_FOCUS)&&
++        (SDL_GetKeyboardState(NULL)[SDL_SCANCODE_HOME]||(nav&12)==12||((nav>>12)&12)==12);
++      static bool checked_start,inside,select_down;
++      bool config=rd_configuration();
++      bool select=(nav&4)||(nav&(4<<12));
++      bool options=config&&(!inside||(select&&!select_down));
++      inside=config;select_down=select;
++      if(options&&(!capture_mode||getenv("RAIDEN_TEST_OPTIONS"))){
++        rd_options_loop(&running,true);continue;
++      }
++      if(!checked_start&&frameCtr>=60){
++        checked_start=true;
++        if(getenv("RAIDEN_OPEN_MENU"))held=true;
++      }
++      if(held&&!was_menu&&!snes_savestate_menu_is_open()&&!snes_rewind_is_open()){
++        was_menu=true;
++        if(getenv("RAIDEN_OPEN_MENU"))rd_menu_loop(&running);
++        else rd_options_loop(&running,config);
++        continue;
++      }
++      was_menu=held;
++    }
+ 
+     /* Overlay self-test (SNESRECOMP_OVERLAY_SELFTEST=<frame>, off by default).
+      * The overlays can only be driven by a human, so nothing automated ever
+@@ -6177,6 +6228,12 @@ error_reading:;
+     } else {
+       PushExtraSeats(frameCtr + 1);
+     }
++    if(rd_enabled&&!prepare_frame&&!g_netplay_session){
++      rd_transit6();
++      inputs=rd_cheats(inputs,frameCtr);
++      if(rd_virtual[0]&&frameCtr>=2450&&frameCtr<2456)
++        fprintf(stderr,"[AUTO] %d %u %u %u\n",frameCtr,inputs&1,g_ram[0x1c57],g_ram[0x1c59]);
++    }
+     if (game->before_run_frame) game->before_run_frame();
+     /* Turbo keeps only the newest PCM that fits the delivery cushion, so its
+      * backlog never becomes latency once it ends. */
+@@ -6197,6 +6254,7 @@ error_reading:;
+         runahead_captured = true;   /* it rasterised the speculated frame */
+     }
+     lua_bridge_frame_end();
++    if(rd_enabled&&!prepare_frame)rd_measure();
+     if (!prepare_frame) ApplyScriptForcePokes();
+     snes_osd_note_frame();
+     ProfileEnd(kProfileGuest, profile_start);
+@@ -6211,6 +6269,7 @@ error_reading:;
+       int n = HeadlessCapture_AudioFramesFor(frameCtr);
+       if (n > 4096) n = 4096;
+       RtlRenderAudio(capture_audio, n, 2);
++      rd_master(&rd_wav,capture_audio,n,HeadlessCapture_AudioRate());
+       HeadlessCapture_Audio(capture_audio, n, frameCtr);
+     }
+     if (game->after_run_frame || game->replay_session) {
+@@ -6703,8 +6762,9 @@ static uint32 GetActiveControllers(void) {
+   uint32 ctrl = g_script_controllers |
+                 (g_config.player_src[0] == 1 ? 1u : 0u) |
+                 (g_config.player_src[1] == 1 ? 2u : 0u);
+-  ctrl |= g_gamepad[0].joystick_id != -1 ? 1 : 0;
+-  ctrl |= g_gamepad[1].joystick_id != -1 ? 2 : 0;
++  int first=rd_enabled?rd_switch:0;
++  ctrl |= g_gamepad[first].joystick_id != -1 ? 1 : 0;
++  ctrl |= g_gamepad[1-first].joystick_id != -1 ? 2 : 0;
+   return ctrl << 30;
+ }
+ 
+diff --git a/runner/src/desktop/opengl.c b/runner/src/desktop/opengl.c
+index 34697e4..5c86c73 100644
+--- a/runner/src/desktop/opengl.c
++++ b/runner/src/desktop/opengl.c
+@@ -43,6 +43,7 @@
+ #include "headless_capture.h"
+ #include "host_report.h"
+ #include "present_shader.h"
++#include "raiden_hd.h"
+ #if SNESRECOMP_SDL3
+ #define DeleteGlContext SDL_GL_DestroyContext
+ #else
+@@ -216,6 +217,9 @@ static void LoadShaderFromConfig(void) {
+ 
+ static bool OpenGLRenderer_Init(SDL_Window *window) {
+   g_window = window;
++#if SNESRECOMP_SDL3 && SDL_VERSION_ATLEAST(3,4,0)
++  rd_init();
++#endif
+   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+   g_context = SDL_GL_CreateContext(window);
+@@ -357,6 +361,9 @@ static void OpenGLRenderer_Reconfigure(void) {
+ }
+ 
+ static void OpenGLRenderer_Destroy(void) {
++#if SNESRECOMP_SDL3 && SDL_VERSION_ATLEAST(3,4,0)
++  rd_wave_shutdown();
++#endif
+   SnesHdGpuDestroy(g_hd_gpu); g_hd_gpu = NULL; g_hd_tried = false;
+   if (g_hd_surface_osd) glDeleteTextures(1, &g_hd_surface_osd);
+   g_hd_surface_osd = 0;
+@@ -520,6 +527,18 @@ static void OpenGLRenderer_EndDraw(void) {
+     SnesDisplayAspect_ApplyIntegerScaling(g_draw_width / g_horizontal_scale,
+         g_draw_height, SnesDisplayAspect_Clamp(g_config.display_aspect), &viewport);
+ 
++#if SNESRECOMP_SDL3 && SDL_VERSION_ATLEAST(3,4,0)
++  if(rd_def){
++    int ax=rd_wide?16:8,ay=rd_wide?9:7;
++    viewport.width=drawable_width;
++    viewport.height=drawable_width*ay/ax;
++    if(viewport.height>drawable_height){
++      viewport.height=drawable_height;viewport.width=drawable_height*ax/ay;
++    }
++    viewport.x=(drawable_width-viewport.width)/2;
++    viewport.y=(drawable_height-viewport.height)/2;
++  }
++#endif
+   GlTextureWithSize image = g_texture;
+   SnesHdGpuImage hd_image;
+   bool enhanced = false;
+@@ -544,12 +563,17 @@ static void OpenGLRenderer_EndDraw(void) {
+   glActiveTexture(GL_TEXTURE0);
+   glBindTexture(GL_TEXTURE_2D, enhanced ? image.gl_texture : g_texture.gl_texture);
+   if (!enhanced) {
+-  if (g_draw_width == g_texture.width && g_draw_height == g_texture.height) {
+-    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, g_draw_width, g_draw_height, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, g_screen_buffer);
++  int upload_w=g_draw_width, upload_h=g_draw_height;
++  const void *upload_pixels=g_screen_buffer;
++#if SNESRECOMP_SDL3 && SDL_VERSION_ATLEAST(3,4,0)
++  rd_render((const uint32_t*)g_screen_buffer,&upload_w,&upload_h,&upload_pixels);
++#endif
++  if (upload_w == g_texture.width && upload_h == g_texture.height) {
++    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, upload_w, upload_h, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, upload_pixels);
+   } else {
+-    g_texture.width = g_draw_width;
+-    g_texture.height = g_draw_height;
+-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, g_draw_width, g_draw_height, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, g_screen_buffer);
++    g_texture.width = upload_w;
++    g_texture.height = upload_h;
++    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, upload_w, upload_h, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, upload_pixels);
+   }
+     image = g_texture;
+   }
+diff --git a/runner/src/snes/ppu.c b/runner/src/snes/ppu.c
+index cfa69bd..68e17b9 100644
+--- a/runner/src/snes/ppu.c
++++ b/runner/src/snes/ppu.c
+@@ -22,6 +22,10 @@ void ppu_setGuestScope(bool active) {s_guest_scope=active;}
+ #endif
+ #include "snes_regs.h"
+ #include "ws_shadow.h"
++#include "rd_scan.h"
++RdScan *rd_scan;
++PpuZbufType rd_under[2][256];
++static _Thread_local RdObj rd_objects[256];
+ 
+ #ifndef SNESRECOMP_PPU_SPAN_RENDERER
+ #define SNESRECOMP_PPU_SPAN_RENDERER 1
+@@ -2774,6 +2778,8 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
+     PpuFinishBackgroundOverlay(ppu, y, sub, 1, layerbuf);
+ 
+     uint bg3prio = PPU_bg3priority(ppu) ? 0xf200 : 0x3200;
++    if(rd_scan && !s_detached_line_depth && !ppu->extraLeftRight)
++      memcpy(rd_under[sub],ppu->bgBuffers[sub].data+kPpuLineBorder,sizeof rd_under[sub]);
+     layerbuf = PpuBeginBackgroundOverlay(ppu, y, sub, 2);
+     PpuDrawBackground_2bpp_policy(
+         ppu, layerbuf, y, sub, 2, bg3prio, 0x1200,
+@@ -2805,6 +2811,8 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
+ 
+ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
+   PpuClearOverlayRenderLine(ppu, y);
++  if(rd_scan && !s_detached_line_depth)
++    rd_scan(ppu,y,NULL,0,0,false,0,false);
+   if (PPU_forcedBlank(ppu)) {
+     uint8 *dst = &ppu->renderBuffer[(y - 1) * ppu->renderPitch];
+     // The whole row, so the origin does not matter: the frame is
+@@ -2899,6 +2907,9 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
+     uint32 clip_color_mask = (cw_clip_math & 1) ? 0x1f : 0;
+     uint32 math_enabled_cur = PPU_mathEnabled(ppu) & ((cw_clip_math & 0x100) ? -1 : 0);
+     uint32 fixed_color = ppu->fixedColor;
++    if(rd_scan && !s_detached_line_depth && !ppu->extraLeftRight)
++      rd_scan(ppu,y,rd_objects,(int)left-kPpuLineBorder,(int)right-kPpuLineBorder,
++              clip_color_mask!=0,math_enabled_cur,rendered_subscreen);
+     if (math_enabled_cur == 0 || fixed_color == 0 && !PPU_halfColor(ppu) && !rendered_subscreen) {
+       // Math is disabled (or has no effect), so can avoid the per-pixel maths check
+       uint32 i = left;
+@@ -3538,6 +3549,9 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
+               }
+         // Lower OAM indices are processed later and overwrite higher ones.
+                 dst[0] = z + pixel;
++                /* Same overwrite order and transparent-pixel rejection as OBJ. */
++                if(rd_scan && (unsigned)(x+col+px)<256)
++                  rd_objects[x+col+px]=(RdObj){slot,(usedCol&~7)+7-shift,row,spriteSize};
+                 if(ppu->extraObjectCount)
+                   ppu->objectOrder[dst-ppu->objBuffer.data]=(uint64_t)((slot-first_slot)&127)<<32;
+             }
