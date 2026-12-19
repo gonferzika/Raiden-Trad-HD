@@ -4,7 +4,7 @@
 
 ## English
 
-Raiden Trad HD is a fan-made recompilation and remaster of Raiden Trad (SNES, USA) for Windows x64. It features Classic HD and Remaster modes, controller support, menus in ten languages, stage selection, side panels with live stats, and graphics analysis tools.
+**Raiden Trad HD** brings the SNES vertical shooter to PC in a fan-made recompilation and remaster. Fly solo or team up with a friend on the same PC to take on all eight stages. Choose the original pixel art in Classic HD or switch to Remaster for redrawn ships, scenery and explosions.
 
 ### [Download for Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
 
@@ -76,7 +76,7 @@ This unofficial fan project uses [SNESRecomp](https://github.com/RetroPortingToo
 
 ## Português
 
-Projeto independente de recompilação para Windows x64 e remasterização de Raiden Trad (SNES, USA). O código inclui os modos Clássico HD e Remaster, suporte a controles, menus em dez idiomas, seleção de fases, indicadores laterais e ferramentas de análise gráfica.
+**Raiden Trad HD** traz para o PC o clássico jogo de tiro vertical do Super Nintendo, recompilado e remasterizado por fãs. Pilote sua nave sozinho ou em dupla no mesmo computador e enfrente as oito fases. Escolha o Clássico em HD para reviver os gráficos originais ou o Remaster para jogar com naves, cenários e explosões redesenhados.
 
 ### [Baixar o remaster para Windows x64](https://github.com/gonferzika/Raiden-Trad-HD/releases/download/v1.0.0/Raiden-Trad-HD-v1.0.0-Windows-x64.zip)
 
